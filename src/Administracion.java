@@ -12,11 +12,12 @@ public class Administracion extends Thread{
         this.nombreDeArchivo=nombreDeArchivo;
     }
 
+    @Override
     public void run(){
-        for(int ronda=1;ronda<monitor.getTotalDeRondas();ronda++){
+        for(int ronda=1;ronda<=monitor.getTotalDeRondas();ronda++){
             monitor.esperarTodosLosNumeros();
             monitor.enviarDatosAEscrutinio();
-            monitor.habiltarEntregaDeResultados();
+            monitor.habilitarEntregaDeResultados();
 
             int ganador=monitor.getNumeroGanador();
             int[] numeros=monitor.getCopiaDeNumeros();
@@ -28,7 +29,7 @@ public class Administracion extends Thread{
         }
     }
 
-    private void guardarResultadosEnElArchivo(int ronda,int ganador, int[numeros],boolean[] resultados) {
+    private void guardarResultadosEnElArchivo(int ronda,int ganador, int[] numeros,boolean[] resultados) {
         try{
             FileWriter fw=new FileWriter(nombreDeArchivo, true);
             PrintWriter pw=new PrintWriter(fw);
@@ -38,7 +39,7 @@ public class Administracion extends Thread{
 
             for(int i=0;i<numeros.length;i++) {
                 String estado=resultados[i]? "GANADOR:)":"PERDEDOR:c";
-                pw.println("Jugador "(i+1)+ " Número elegido: "+numeros[i]+ " Resultado: "+estado);
+                pw.println("Jugador "+(i+1)+ " Número elegido: "+numeros[i]+ " Resultado: "+estado);
             }
             pw.println();
 

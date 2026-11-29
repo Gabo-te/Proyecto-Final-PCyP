@@ -6,6 +6,7 @@ public class Sorteo extends Thread{
         this.monitor=monitor;
     }
 
+    @Override
     public void run() {
         while (monitor.generarYEnviarElNumeroGanador()){
             //mientras el juego se esté jugando, sorteo continua genrando sorteos
